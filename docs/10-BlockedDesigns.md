@@ -106,22 +106,15 @@ Remarks:
 
 Here is an example of a standard RCBD with one experimental factor, described in the SAS documentation for PROC GLM: @stenstrom40 investigated how $p = 7$ soil types affect the growth of snapdragons.  Snapdragons were grown in 2.5-by-4 foot containers arranged along  a greenhouse bench.  To control for variation in light and temperature along the long axis of the bench, containers were blocked into three groups of seven based on their location on the bench.  Average stem length of the snapdragons in each EU was recorded.  
 
-Here is a diagram and a photo from Stenstrom's MS thesis (@stenstrom40) that illustrates the design:
-<img src="images/stenstrom-schematic.png" style="display: block; margin: auto;" /><img src="images/stenstrom-photo.png" style="display: block; margin: auto;" />
+<!-- Here is a diagram and a photo from Stenstrom's MS thesis (@stenstrom40) that illustrates the design: -->
+<!-- ```{r fig.height = 3, echo = FALSE} -->
+<!-- knitr::include_graphics("images/stenstrom-schematic.png", dpi = 100) -->
+<!-- knitr::include_graphics("images/stenstrom-photo.png", dpi = 100) -->
+<!-- ``` -->
 
-The data are:
+Here is a plot of the data:
+<img src="10-BlockedDesigns_files/figure-html/snapdragon-plot-1.png" width="528" style="display: block; margin: auto;" />
 
-```{}
-    	        Block
-Type        A    B    C
-Clarion  32.7 32.3 31.5 
-Clinton  32.1 29.7 29.1 
-Knox     35.7 35.9 33.1 
-O'Neill  36.0 34.2 31.2 
-Compost  31.8 28.0 29.2 
-Wabash   38.2 37.8 31.9 
-Webster  32.5 31.1 29.7 
-``` 
 
 
 Here is an analysis with PROC GLM:
@@ -173,7 +166,7 @@ Here is an example of a standard RCBD with a 2 $\times$ 2 factorial treatment st
 > The data, from Neter, Wasserman, and Kutner (1990, p. 941), are from an experiment examining the effects of codeine and acupuncture on post-operative dental pain in male subjects. Both treatment factors have two levels. The codeine levels are a codeine capsule or a sugar capsule. The acupuncture levels are two inactive acupuncture points or two active acupuncture points. There are four distinct treatment combinations due to the factorial treatment structure. The 32 subjects are assigned to eight blocks of four subjects each based on an assessment of pain tolerance.
 
 As with any factorial experiment, it is helpful to inspect an interaction plot of the treatment means first:
-<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-5-1.png" width="480" style="display: block; margin: auto;" />
+<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-4-1.png" width="480" style="display: block; margin: auto;" />
 Here is how we might analyze these data with SAS PROC GLM:
 
 ```{}
@@ -315,7 +308,7 @@ Thus, the data consist of a 2 $\times$ 2 factorial treatment structure with two 
 
 
 Here is an interaction plot of the treatment means:
-<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-6-1.png" width="480" style="display: block; margin: auto;" />
+<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-5-1.png" width="480" style="display: block; margin: auto;" />
 Here is an analysis with PROC GLM:
 
 ```{}
@@ -348,7 +341,7 @@ As a remark, note that the model above has only 6 df available to estimate the e
 
 A split-plot experiment combines the ideas of blocking and subsampling in a clever way.  The essential feature of a split-plot experiment is that there are at least two experimental factors and the factors are randomized to different EUs, one of which nests the other.  For example, consider a hypothetical 
 experiment to evaluate the effect of 3 bacterial inoculation treatments applied to 2 grass cultivars (A vs.\ B).  The response variable is dry-weight yield.  Eight fields are available for the experiment. Suppose that the different inoculation treatments can be applied to different regions of the same field, but it is impossible to plant different cultivars in the same field.  Consequently,  cultivars are randomly assigned to fields as a balanced CRD.   Fields are then split into 3 thirds, and inoculation treatments are randomly assigned to each third.   Dry weight yield is then measured from each third for a total of 24 data points.  Here is an interaction plot of the means for each of the 6 treatment combinations:
-<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-7-1.png" width="480" style="display: block; margin: auto;" />
+<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-6-1.png" width="480" style="display: block; margin: auto;" />
 In this experiment, the EU is different for the two experimental factors.  For the cultivar treatment, the field is the EU, and the thirds are subsamples.  For the bacterial inoculation treatment, however, the thirds are the EUs and the fields are blocks.  Split-plot experiments are advantageous when it is more convenient to apply one factor or factors to large EUs and other factor(s) to smaller EUs.  Split-plot experiments come with their own conventional terminology.  In the example above, the cultivar is the *whole-plot* factor, and the fields are the whole-plot EU.  The inoculation treatment is the *split-plot* factor, and the thirds are the split-plot EUs (subsamples of the whole-plot EUs).  
 
 Because the design contains two different EUs, the analysis must contain two error terms.  The critical piece of the analysis is to make sure that the statistical inferences about the whole-plot factor are drawn using the whole-plot error, and conversely inferences about the split-plot factor are drawn using the split-plot error.
@@ -513,7 +506,7 @@ The Kenward-Roger approximation is an (even more computationally intensive) alte
 
 Consider the following study that involved 27 children.  On each child, the distance (mm) from the center of the pituitary to the pterygomaxillary fissure was made at ages 8, 10, 12, and 14 years of age.  The data also specify the children's genders, in this case as either boys or girls. The data are shown below, as they were originally reported in @potthoff1964generalized. In this figure, the panels with blue plot symbols show the girls and the panels with pink plot symbols show the boys.
 
-<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-9-1.png" width="672" style="display: block; margin: auto;" />
+<img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-8-1.png" width="672" style="display: block; margin: auto;" />
 
 We would like to answer the usual questions that one poses for a factorial design:
 

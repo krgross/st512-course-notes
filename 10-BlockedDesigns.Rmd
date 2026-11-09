@@ -87,25 +87,66 @@ Remarks:
 
 Here is an example of a standard RCBD with one experimental factor, described in the SAS documentation for PROC GLM: @stenstrom40 investigated how $p = 7$ soil types affect the growth of snapdragons.  Snapdragons were grown in 2.5-by-4 foot containers arranged along  a greenhouse bench.  To control for variation in light and temperature along the long axis of the bench, containers were blocked into three groups of seven based on their location on the bench.  Average stem length of the snapdragons in each EU was recorded.  
 
-Here is a diagram and a photo from Stenstrom's MS thesis (@stenstrom40) that illustrates the design:
-```{r fig.height = 3, echo = FALSE}
-knitr::include_graphics("images/stenstrom-schematic.png", dpi = 100)
-knitr::include_graphics("images/stenstrom-photo.png", dpi = 100)
+<!-- Here is a diagram and a photo from Stenstrom's MS thesis (@stenstrom40) that illustrates the design: -->
+<!-- ```{r fig.height = 3, echo = FALSE} -->
+<!-- knitr::include_graphics("images/stenstrom-schematic.png", dpi = 100) -->
+<!-- knitr::include_graphics("images/stenstrom-photo.png", dpi = 100) -->
+<!-- ``` -->
+
+Here is a plot of the data:
+```{r snapdragon-plot, echo = FALSE, fig.width = 5.5}
+# Read the data
+d <- read.csv("data/snapdragon.csv", head = T, stringsAsFactors = T)
+
+# Define block and soil factors
+d$block <- factor(d$block, levels = c("a", "b", "c"))
+d$type  <- factor(d$type)
+
+soils <- levels(d$type)
+
+# Seven distinct colors
+cols <- c("#0072B2", "#D55E00", "#009E73",
+          "#CC79A7", "#E69F00", "#56B4E9",
+          "#7B3294")
+names(cols) <- soils
+
+# Slight vertical displacement within each block
+d$y <- as.numeric(d$block) 
+
+# Set up plotting region
+plot(d$length, d$y,
+     type = "n",
+     xlim = c(26, 44),
+     ylim = c(0.65, 3.35),
+     xlab = "Length",
+     ylab = "Block",
+     yaxt = "n",
+     main = "RCBD example")
+
+axis(2, at = 1:3, labels = levels(d$block),
+     las = 1)
+
+abline(h = 1:3, col = "grey90", lty = 2)
+
+# Connect observations of each soil type
+for (s in soils) {
+  z <- d[d$type == s, ]
+  z <- z[order(z$block), ]
+  
+  lines(z$length, z$y,
+        col = cols[s], lwd = 2)
+  
+  points(z$length, z$y,
+         col = cols[s], pch = 19, cex = 1.2)
+}
+
+# Legend
+legend("right", legend = soils,
+       col = cols, lty = 1, lwd = 2,
+       pch = 19, bty = "n",
+       cex = 0.85)
 ```
 
-The data are:
-
-```{}
-    	        Block
-Type        A    B    C
-Clarion  32.7 32.3 31.5 
-Clinton  32.1 29.7 29.1 
-Knox     35.7 35.9 33.1 
-O'Neill  36.0 34.2 31.2 
-Compost  31.8 28.0 29.2 
-Wabash   38.2 37.8 31.9 
-Webster  32.5 31.1 29.7 
-``` 
 
 
 Here is an analysis with PROC GLM:
