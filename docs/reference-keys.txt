@@ -132,6 +132,9 @@ probability-refresher
 application-to-models-with-random-effects
 blocked-designs
 randomized-complete-block-designs
+connection-to-paired-t-test
+with-more-than-two-treatment-groups
+with-a-factorial-treatment-structure
 should-a-blocking-factor-be-a-fixed-or-random-effect
 latin-squares-designs
 split-plot-designs

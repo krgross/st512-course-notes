@@ -3,6 +3,9 @@
 
 
 ## Randomized complete block designs
+
+### Connection to paired $t$-test 
+
 The strength of people's grip in their dominant or off-dominant hand was measured for $n=145$ people.  Data are below, with strength measured in Newtons of force.
 <img src="10-BlockedDesigns_files/figure-html/unnamed-chunk-2-1.png" width="480" style="display: block; margin: auto;" />
 Suppose we wanted to use these data to ask if there was a difference in strength between people's dominant and off-dominant hands.  One (wrong) way to analyze these data is with a two-sample $t$-test:
@@ -104,6 +107,8 @@ Remarks:
 
 * Typically we are not interested in the $F$-test associated with the block effect.  Even if the block effect is not significant, we do not remove it from the model.  Doing so is tantamount to treating the design as a CRD, which does not account for the restricted randomization.
 
+### With more than two treatment groups
+
 Here is an example of a standard RCBD with one experimental factor, described in the SAS documentation for PROC GLM: @stenstrom40 investigated how $p = 7$ soil types affect the growth of snapdragons.  Snapdragons were grown in 2.5-by-4 foot containers arranged along  a greenhouse bench.  To control for variation in light and temperature along the long axis of the bench, containers were blocked into three groups of seven based on their location on the bench.  Average stem length of the snapdragons in each EU was recorded.  
 
 <!-- Here is a diagram and a photo from Stenstrom's MS thesis (@stenstrom40) that illustrates the design: -->
@@ -160,6 +165,8 @@ B    D    C        32.167      3    Clarion
      D    C        30.300      3    Clinton
      D             29.667      3    Compost
 ```
+
+### With a factorial treatment structure
 
 Here is an example of a standard RCBD with a 2 $\times$ 2 factorial treatment structure, described in the on-line SAS documentation.  The description of the data there reads: 
 

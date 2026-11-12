@@ -1,7 +1,7 @@
 --- 
 title: "Statistical analysis of designed experiments: yesterday, today, and tomorrow"
 author: "Kevin Gross"
-date: "2026-11-09"
+date: "2026-11-12"
 output:
   bookdown::gitbook:
     config:

@@ -6,6 +6,9 @@ knitr::opts_chunk$set(fig.width = 5, fig.height = 4.5, fig.align = "center")
 ```
 
 ## Randomized complete block designs
+
+### Connection to paired $t$-test 
+
 The strength of people's grip in their dominant or off-dominant hand was measured for $n=145$ people.  Data are below, with strength measured in Newtons of force.
 ```{r echo = FALSE}
 grip <- read.table("data/gripall.txt", head = T, stringsAsFactors = T)
@@ -84,6 +87,8 @@ Remarks:
 *  We have fit an additive model that does not include a person-by-hand interaction.  In a RCBD, it is common to assume that there is no block-by-treatment interaction.  If we were interested in inspecting for an interaction, then this strongly suggests that the blocking factor is really another experimental treatment, and we should revise the design accordingly.  In such a case, we would typically need to replicate each treatment within each block so that we have enough information to characterize the possible interaction.
 
 * Typically we are not interested in the $F$-test associated with the block effect.  Even if the block effect is not significant, we do not remove it from the model.  Doing so is tantamount to treating the design as a CRD, which does not account for the restricted randomization.
+
+### With more than two treatment groups
 
 Here is an example of a standard RCBD with one experimental factor, described in the SAS documentation for PROC GLM: @stenstrom40 investigated how $p = 7$ soil types affect the growth of snapdragons.  Snapdragons were grown in 2.5-by-4 foot containers arranged along  a greenhouse bench.  To control for variation in light and temperature along the long axis of the bench, containers were blocked into three groups of seven based on their location on the bench.  Average stem length of the snapdragons in each EU was recorded.  
 
@@ -192,6 +197,8 @@ B    D    C        32.167      3    Clarion
      D    C        30.300      3    Clinton
      D             29.667      3    Compost
 ```
+
+### With a factorial treatment structure
 
 Here is an example of a standard RCBD with a 2 $\times$ 2 factorial treatment structure, described in the on-line SAS documentation.  The description of the data there reads: 
 
